@@ -1586,3 +1586,21 @@ body{background-color:#f8f4ee;background-image:url("data:image/svg+xml,%3Csvg xm
 .promo-link:hover{border-bottom-color:var(--plum)}
 .promo-close{color:#5a4637}
 .promo-close:hover{background:#3b26201a;color:#3b2620}
+
+/* Nav fits with Advanced Pedicure */
+@media (min-width:901px){.site-nav a{white-space:nowrap}}
+@media (min-width:901px) and (max-width:1100px){.site-nav{gap:18px}.site-nav a{font-size:.95rem}.site-header .header-book{margin-left:18px}}
+@media (min-width:901px) and (max-width:1000px){.site-nav{gap:14px}.site-nav a{font-size:.9rem}.brand .logo{width:170px!important}.header-book{padding-left:16px!important;padding-right:16px!important}}
+
+/* Notification bar: light ivory */
+.promo-bar{background:#fbf8f3;color:#4a3f45;border-bottom:1px solid #efe6da}
+.promo-tag{background:#f1e4e9;color:var(--plum);border:1px solid #e3cdd6}
+.promo-link{color:var(--plum);border-bottom-color:#771d514d}
+.promo-close{color:#7a6d73}
+.promo-close:hover{background:#771d510f;color:var(--plum)}
+
+/* Homepage headline: always three lines */
+.h1-3l>span,.h1-3l>em{display:block;white-space:nowrap}
+.hero-bg-photo h1.h1-3l{font-size:clamp(30px,min(5.4vw,8.6vw),80px)}
+@media (min-width:701px){.hero-bg-photo h1.h1-3l{font-size:clamp(34px,5.25vw,84px)}}
+@media (max-width:700px){.hero-bg-photo h1.h1-3l{font-size:clamp(28px,9.4vw,44px)}}
