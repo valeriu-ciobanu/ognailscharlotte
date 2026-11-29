@@ -1604,3 +1604,50 @@ body{background-color:#f8f4ee;background-image:url("data:image/svg+xml,%3Csvg xm
 .hero-bg-photo h1.h1-3l{font-size:clamp(30px,min(5.4vw,8.6vw),80px)}
 @media (min-width:701px){.hero-bg-photo h1.h1-3l{font-size:clamp(34px,5.25vw,84px)}}
 @media (max-width:700px){.hero-bg-photo h1.h1-3l{font-size:clamp(28px,9.4vw,44px)}}
+
+/* Homepage hero: back to the subpage cream background */
+.hero-full.hero-bg-photo{background:radial-gradient(70% 90% at 100% 0%,#f1e9de 0%,#f1e9de00 60%),linear-gradient(180deg,#f8f4ee 0%,#f3ece2 100%)!important;color:var(--ink);border-bottom:1px solid #e8decf}
+.hero-bg-photo h1{color:var(--ink)!important}
+.hero-bg-photo h1 em{color:var(--plum)!important}
+.hero-bg-photo .eyebrow{color:var(--gold-line)!important}
+.hero-bg-photo .eyebrow::before{filter:none}
+.hero-bg-photo .hero-actions .button:not(.button-secondary){background:var(--plum)!important;border-color:var(--plum)!important;color:#fff!important}
+.hero-bg-photo .hero-actions .button:not(.button-secondary):hover{background:#5e1640!important}
+.hero-bg-photo .hero-actions .button-secondary{background:#fffdfa!important;border-color:#cdbda6!important;color:var(--ink)!important}
+.hero-bg-photo .hero-actions .button-secondary:hover{background:#fff!important;border-color:var(--plum)!important}
+.hero-bg-photo .hero-waves{opacity:1;filter:none}
+@media (max-width:700px){
+  .hero-slider .hero-fade{background:linear-gradient(90deg,#f6f0e8 0%,#f6f0e8 40%,#f6f0e8d9 58%,#f6f0e866 76%,#f6f0e800 92%)}
+  .hero-bg-photo h1{text-shadow:0 0 18px #f8f4eecc!important}
+}
+
+/* Homepage hero: no wavy lines */
+.hero-bg-photo .hero-waves,.hero-bg-photo::after,.hero-slider::after{display:none!important}
+
+/* Homepage Instagram strip */
+.ig-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.ig-head h2{margin-top:14px}
+.ig-head .button .icon{width:18px;height:18px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:1.6}
+.ig-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ig-tile{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#efe6da}
+.ig-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.ig-over{position:absolute;inset:0;display:grid;place-items:center;background:#3a0f2800;color:#fff;transition:background .3s}
+.ig-over .icon{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6;opacity:0;transform:scale(.85);transition:opacity .3s,transform .3s}
+.ig-tile:hover img,.ig-tile:focus-visible img{transform:scale(1.05)}
+.ig-tile:hover .ig-over,.ig-tile:focus-visible .ig-over{background:#3a0f2873}
+.ig-tile:hover .ig-over .icon,.ig-tile:focus-visible .ig-over .icon{opacity:1;transform:none}
+@media (max-width:900px){.ig-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.ig-grid{gap:6px}.ig-head{margin-bottom:24px}}
+
+/* Instagram: embedded posts in a scrollable row */
+.ig-posts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,340px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--gold-soft) transparent}
+.ig-post{scroll-snap-align:start;min-height:420px;background:#fff;border:1px solid #efe6da}
+.ig-post .instagram-media{border:0!important;box-shadow:none!important;border-radius:0!important}
+.ig-post blockquote:not([class*="rendered"]) a{display:grid;place-items:center;min-height:420px;color:var(--plum);font-weight:600}
+@media (min-width:1700px){.ig-posts{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}}
+@media (max-width:600px){.ig-posts{grid-auto-columns:86%;gap:12px}}
+/* Instagram: 4 posts, no overlap */
+.ig-post{min-width:0;overflow:hidden}
+.ig-post iframe,.ig-post .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important}
+@media (min-width:1100px){.ig-posts{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
+@media (min-width:1700px){.ig-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
