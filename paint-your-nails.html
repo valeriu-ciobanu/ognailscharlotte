@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paint Your Nails | O.G. Nails</title>
+<meta name="description" content="Try colors and French tips on virtual nails, then book the look at O.G. Nails in Ballantyne, Charlotte.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ognailscharlotte.com/paint-your-nails">
+<style>
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("assets/fonts/newsreader-latin-opsz-italic.woff2") format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("assets/fonts/satoshi-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Satoshi";src:url("assets/fonts/satoshi-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#1f161c;--muted:#5a4f55;--plum:#771d51;--gold:#a8884f;--gold-soft:#c8b083;--cream:#f8f4ee;--line:#e8decf}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{font-family:"Satoshi",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.np{max-width:980px;margin:0 auto;background:linear-gradient(180deg,#fffdfa 0%,#f8f4ee 100%);border:1px solid var(--line);padding:28px 28px 26px}
+.np-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.np-eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.np h2{font-family:"Newsreader",Georgia,serif;font-weight:380;font-size:clamp(28px,4vw,40px);line-height:1.05;margin:6px 0 0;letter-spacing:-.02em}
+.np h2 em{color:var(--plum);font-style:italic}
+.np-hint{font-size:.92rem;color:var(--muted);margin:0;min-height:1.4em;transition:opacity .4s}
+.np-stage{position:relative;width:100%;aspect-ratio:900/520;background:radial-gradient(70% 90% at 50% 0%,#fff 0%,#f6efe6 70%);border:1px solid #efe6da;overflow:hidden;touch-action:none;cursor:crosshair}
+.np-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.np-stage .ui{pointer-events:none}
+.np-controls{display:grid;grid-template-columns:1fr auto;gap:14px 24px;margin-top:18px;align-items:center}
+.np-swatches{display:flex;flex-wrap:wrap;gap:9px}
+.sw{width:31px;height:31px;border-radius:50%;border:1px solid #0000001a;cursor:pointer;position:relative;padding:0;box-shadow:inset 0 -6px 10px #0000001f,inset 0 4px 6px #ffffff59}
+.sw[aria-pressed="true"]::after{content:"";position:absolute;inset:-5px;border:1.5px solid var(--plum);border-radius:50%}
+.sw:focus-visible{outline:2px solid var(--plum);outline-offset:4px}
+.np-tools,.np-shapes{display:flex;flex-wrap:wrap;gap:8px}
+.np-row2{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.btn{font:inherit;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:10px 14px;border:1px solid #d9c9b0;background:#fff;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{border-color:var(--plum)}
+.btn[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn.cta{background:var(--plum);border-color:var(--plum);color:#fff;text-decoration:none;display:inline-block}
+.btn.cta:hover{background:#5e1640}
+.lbl{font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-right:4px;align-self:center}
+.size{display:flex;align-items:center;gap:8px}
+.size input{accent-color:var(--plum);width:110px}
+.name{font-size:.9rem;color:var(--muted)}
+.name strong{color:var(--ink);font-weight:700}
+@media (max-width:640px){.np{padding:18px 14px}.np-controls{grid-template-columns:1fr}.sw{width:30px;height:30px}.np-row2{justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){.np-hint{transition:none}}
+</style>
+</head>
+<body>
+<div class="np" id="np">
+  <div class="np-head">
+    <div>
+      <div class="np-eyebrow">Try a look</div>
+      <h2>Paint your <em>nails.</em></h2>
+    </div>
+    <p class="np-hint" id="hint">Watch, then pick a color and paint with your mouse or finger.</p>
+  </div>
+
+  <div class="np-stage" id="stage" aria-label="Virtual nails. Drag to paint." role="img">
+    <canvas id="base"></canvas>
+    <canvas id="paint"></canvas>
+    <canvas id="ui" class="ui"></canvas>
+  </div>
+
+  <div class="np-controls">
+    <div>
+      <div class="np-swatches" id="swatches" role="group" aria-label="Polish colors"></div>
+      <p class="name" id="cname" style="margin:10px 0 0"></p>
+    </div>
+    <div class="np-tools" role="group" aria-label="Tools">
+      <button class="btn" type="button" data-tool="brush" aria-pressed="true">Brush</button>
+      <button class="btn" type="button" data-tool="fill" aria-pressed="false">Fill nail</button>
+      <button class="btn" type="button" data-tool="tip" aria-pressed="false">French tip</button>
+      <button class="btn" type="button" data-tool="erase" aria-pressed="false">Eraser</button>
+    </div>
+    <div class="np-row2">
+      <div class="np-shapes" role="group" aria-label="Nail shape">
+        <span class="lbl">Shape</span>
+        <button class="btn" type="button" data-shape="almond" aria-pressed="true">Almond</button>
+        <button class="btn" type="button" data-shape="oval" aria-pressed="false">Oval</button>
+        <button class="btn" type="button" data-shape="square" aria-pressed="false">Square</button>
+      </div>
+      <label class="size"><span class="lbl">Brush</span><input id="size" type="range" min="4" max="40" value="16" aria-label="Brush size"></label>
+      <div class="np-tools">
+        <button class="btn" type="button" id="clear">Clear</button>
+        <button class="btn" type="button" id="save">Save image</button>
+        <a class="btn cta" href="https://www.vagaro.com/ognails" target="_top" id="book">Book this look</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const W=900,H=520;
+const COLORS=[
+ ['Ballet Pink','#f2c4c2'],['Milky Nude','#e9cfc0'],['Soft Mauve','#b98591'],['Rose','#cf6f80'],
+ ['Classic Red','#a3121f'],['O.G. Plum','#771d51'],['Burgundy','#4c0917'],['Espresso','#3b2620'],
+ ['Sage','#9aa98f'],['Champagne','#d8bf8f'],['Milky White','#f6f1ea'],['French White','#ffffff']
+];
+const stage=document.getElementById('stage');
+const base=document.getElementById('base'),paint=document.getElementById('paint'),ui=document.getElementById('ui');
+const bctx=base.getContext('2d'),pctx=paint.getContext('2d'),uctx=ui.getContext('2d');
+let dpr=1,shape='almond',tool='brush',color=COLORS[5][1],cname=COLORS[5][0],size=16;
+let demo=true,demoRaf=0,demoStart=0;
+
+// five fingers, pinky to index-ish, gently staggered like a relaxed hand
+const F=[{cx:150,tip:205,w:96},{cx:305,tip:142,w:118},{cx:470,tip:118,w:126},{cx:635,tip:140,w:120},{cx:785,tip:222,w:104}];
+
+function nailGeom(f){
+  const nw=f.w*0.74,h=nw/2,cut=f.tip+f.w*1.12,side=f.tip+f.w*0.32;
+  const ext={almond:f.w*0.62,oval:f.w*0.36,square:f.w*0.30}[shape];
+  return {nw,h,cut,side,tipPt:f.tip-ext};
+}
+function nailPath(f){
+  const g=nailGeom(f),p=new Path2D(),cx=f.cx,h=g.h;
+  p.moveTo(cx-h,g.cut-h*0.55);
+  p.bezierCurveTo(cx-h*0.7,g.cut+h*0.38,cx+h*0.7,g.cut+h*0.38,cx+h,g.cut-h*0.55);
+  p.lineTo(cx+h,g.side);
+  if(shape==='almond'){
+    p.bezierCurveTo(cx+h*1.02,g.side-(g.side-g.tipPt)*0.55,cx+h*0.32,g.tipPt+4,cx,g.tipPt);
+    p.bezierCurveTo(cx-h*0.32,g.tipPt+4,cx-h*1.02,g.side-(g.side-g.tipPt)*0.55,cx-h,g.side);
+  }else if(shape==='oval'){
+    p.bezierCurveTo(cx+h,g.tipPt+(g.side-g.tipPt)*0.15,cx+h*0.55,g.tipPt,cx,g.tipPt);
+    p.bezierCurveTo(cx-h*0.55,g.tipPt,cx-h,g.tipPt+(g.side-g.tipPt)*0.15,cx-h,g.side);
+  }else{
+    const r=h*0.28;
+    p.lineTo(cx+h,g.tipPt+r);p.quadraticCurveTo(cx+h,g.tipPt,cx+h-r,g.tipPt);
+    p.lineTo(cx-h+r,g.tipPt);p.quadraticCurveTo(cx-h,g.tipPt,cx-h,g.tipPt+r);
+  }
+  p.closePath();return p;
+}
+function tipPath(f){ // free edge region for French tips
+  const g=nailGeom(f),p=new Path2D(),cx=f.cx,h=g.h,y=f.tip+f.w*0.02;
+  p.moveTo(cx-h-4,y+h*0.25);
+  p.bezierCurveTo(cx-h*0.5,y-h*0.5,cx+h*0.5,y-h*0.5,cx+h+4,y+h*0.25);
+  p.lineTo(cx+h+4,g.tipPt-10);p.lineTo(cx-h-4,g.tipPt-10);p.closePath();return p;
+}
+function fingerPath(f){
+  const p=new Path2D(),l=f.cx-f.w/2,r=f.cx+f.w/2,top=f.tip+f.w*0.42;
+  p.moveTo(l-6,H+20);
+  p.bezierCurveTo(l-2,H*0.7,l,top+f.w*0.6,l,top);
+  p.bezierCurveTo(l,f.tip-f.w*0.12,r,f.tip-f.w*0.12,r,top);
+  p.bezierCurveTo(r,top+f.w*0.6,r+2,H*0.7,r+6,H+20);
+  p.closePath();return p;
+}
+let NAILS=[];
+function rebuild(){NAILS=F.map(f=>({f,path:nailPath(f),tip:tipPath(f)}));}
+
+function sizeCanvases(){
+  const rect=stage.getBoundingClientRect();
+  dpr=Math.min(window.devicePixelRatio||1,2)*rect.width/W;
+  for(const c of [base,paint,ui]){
+    const keep=(c===paint&&paint.width)?(()=>{const t=document.createElement('canvas');t.width=paint.width;t.height=paint.height;t.getContext('2d').drawImage(paint,0,0);return t;})():null;
+    c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);
+    c.getContext('2d').setTransform(dpr,0,0,dpr,0,0);
+    if(keep){pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.drawImage(keep,0,0,c.width,c.height);pctx.restore();}
+  }
+  drawBase();drawUI();
+}
+function drawBase(){
+  bctx.clearRect(0,0,W,H);
+  for(const n of NAILS){
+    const f=n.f,fp=fingerPath(f);
+    // soft shadow
+    bctx.save();bctx.shadowColor='rgba(80,40,30,.18)';bctx.shadowBlur=24;bctx.shadowOffsetY=10;
+    const g=bctx.createLinearGradient(f.cx-f.w/2,0,f.cx+f.w/2,0);
+    g.addColorStop(0,'#e3b49a');g.addColorStop(.18,'#f1cdb7');g.addColorStop(.55,'#f6d9c6');g.addColorStop(.85,'#ecc2aa');g.addColorStop(1,'#dcaa90');
+    bctx.fillStyle=g;bctx.fill(fp);bctx.restore();
+    // knuckle creases
+    bctx.save();bctx.clip(fp);bctx.strokeStyle='rgba(170,110,90,.28)';bctx.lineWidth=1.4;
+    for(const k of [0.5,0.53]){const y=f.tip+f.w*1.9+ (k-0.5)*60;bctx.beginPath();bctx.moveTo(f.cx-f.w*0.28,y);bctx.quadraticCurveTo(f.cx,y-8,f.cx+f.w*0.28,y);bctx.stroke();}
+    bctx.restore();
+    // bare nail
+    const ng=bctx.createLinearGradient(0,nailGeom(f).tipPt,0,nailGeom(f).cut);
+    ng.addColorStop(0,'#fbefe9');ng.addColorStop(.35,'#f6dcd6');ng.addColorStop(1,'#efc9c3');
+    bctx.fillStyle=ng;bctx.fill(n.path);
+    // free edge (natural white) for bare nail
+    bctx.save();bctx.clip(n.path);bctx.fillStyle='rgba(255,252,248,.75)';bctx.fill(n.tip);bctx.restore();
+    // cuticle fold
+    bctx.save();bctx.strokeStyle='rgba(190,120,105,.55)';bctx.lineWidth=2;bctx.stroke(n.path);bctx.restore();
+  }
+}
+function drawUI(cursor){
+  uctx.clearRect(0,0,W,H);
+  for(const n of NAILS){
+    const f=n.f,g=nailGeom(f);
+    uctx.save();uctx.clip(n.path);
+    // gloss highlight
+    const x=f.cx-g.h*0.42,y1=g.tipPt+(g.cut-g.tipPt)*0.18,y2=g.cut-(g.cut-g.tipPt)*0.2;
+    const hg=uctx.createLinearGradient(x-8,0,x+14,0);
+    hg.addColorStop(0,'rgba(255,255,255,0)');hg.addColorStop(.5,'rgba(255,255,255,.55)');hg.addColorStop(1,'rgba(255,255,255,0)');
+    uctx.fillStyle=hg;uctx.beginPath();uctx.ellipse(x+3,(y1+y2)/2,7,(y2-y1)/2,-0.05,0,Math.PI*2);uctx.fill();
+    uctx.fillStyle='rgba(255,255,255,.7)';uctx.beginPath();uctx.ellipse(f.cx+g.h*0.25,g.cut-(g.cut-g.tipPt)*0.3,3.2,6,0,0,Math.PI*2);uctx.fill();
+    // subtle edge shading
+    const sg=uctx.createLinearGradient(f.cx-g.h,0,f.cx+g.h,0);
+    sg.addColorStop(0,'rgba(60,20,30,.18)');sg.addColorStop(.18,'rgba(60,20,30,0)');sg.addColorStop(.82,'rgba(60,20,30,0)');sg.addColorStop(1,'rgba(60,20,30,.2)');
+    uctx.fillStyle=sg;uctx.fill(n.path);
+    uctx.restore();
+    uctx.save();uctx.strokeStyle='rgba(160,95,85,.35)';uctx.lineWidth=1.2;uctx.stroke(n.path);uctx.restore();
+  }
+  if(cursor){
+    uctx.save();uctx.beginPath();uctx.arc(cursor.x,cursor.y,cursor.r||size/2,0,Math.PI*2);
+    uctx.fillStyle=cursor.fill||'transparent';uctx.fill();
+    uctx.strokeStyle='rgba(31,22,28,.55)';uctx.lineWidth=1.2;uctx.stroke();
+    if(cursor.brush){ // little brush handle for the demo
+      uctx.translate(cursor.x,cursor.y);uctx.rotate(-0.6);
+      uctx.fillStyle='#2b1d24';uctx.fillRect(-3,-70,6,58);uctx.fillStyle=cursor.fill;uctx.beginPath();uctx.ellipse(0,-8,5,9,0,0,Math.PI*2);uctx.fill();
+      uctx.fillStyle='#c8b083';uctx.fillRect(-4,-20,8,8);
+    }
+    uctx.restore();
+  }
+}
+// painting
+function clipAll(ctx){const all=new Path2D();for(const n of NAILS)all.addPath(n.path);ctx.clip(all);}
+function stroke(a,b,c,w,erase){
+  pctx.save();clipAll(pctx);
+  pctx.globalCompositeOperation=erase?'destination-out':'source-over';
+  pctx.strokeStyle=c;pctx.fillStyle=c;pctx.lineCap='round';pctx.lineJoin='round';pctx.lineWidth=w;
+  pctx.beginPath();pctx.moveTo(a.x,a.y);pctx.lineTo(b.x,b.y);pctx.stroke();
+  pctx.restore();
+}
+function nailAt(pt){for(const n of NAILS){if(bctx.isPointInPath(n.path,pt.x*dpr,pt.y*dpr))return n;}
+  // forgiving: nearest nail within 30px horizontally
+  let best=null,bd=1e9;for(const n of NAILS){const d=Math.abs(n.f.cx-pt.x);if(d<bd){bd=d;best=n;}}return bd<70?best:null;}
+function fillNail(n,c){pctx.save();pctx.fillStyle=c;pctx.fill(n.path);pctx.restore();}
+function tipNail(n,c){pctx.save();pctx.clip(n.path);pctx.fillStyle=c;pctx.fill(n.tip);pctx.restore();}
+function clearPaint(){pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.clearRect(0,0,paint.width,paint.height);pctx.restore();}
+
+function toLocal(e){const r=stage.getBoundingClientRect();return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};}
+let drawing=false,last=null;
+stage.addEventListener('pointerdown',e=>{
+  stopDemo();
+  const pt=toLocal(e);stage.setPointerCapture(e.pointerId);
+  if(tool==='fill'||tool==='tip'){const n=nailAt(pt);if(n){tool==='fill'?fillNail(n,color):tipNail(n,color);}return;}
+  drawing=true;last=pt;stroke(pt,{x:pt.x+0.01,y:pt.y},color,size,tool==='erase');
+});
+stage.addEventListener('pointermove',e=>{
+  const pt=toLocal(e);
+  if(drawing){stroke(last,pt,color,size,tool==='erase');last=pt;}
+  if(!demo){drawUI(tool==='brush'||tool==='erase'?{x:pt.x,y:pt.y,r:size/2,fill:tool==='erase'?'rgba(255,255,255,.4)':hexA(color,.35)}:null);}
+});
+['pointerup','pointercancel'].forEach(t=>stage.addEventListener(t,()=>{drawing=false;last=null;}));
+stage.addEventListener('pointerleave',()=>{if(!demo)drawUI();});
+function hexA(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`;}
+
+// controls
+const sw=document.getElementById('swatches'),cn=document.getElementById('cname');
+COLORS.forEach(([n,c],i)=>{const b=document.createElement('button');b.className='sw';b.type='button';b.style.background=c;b.title=n;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',i===5);
+  b.addEventListener('click',()=>{color=c;cname=n;sw.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');setName();if(tool==='erase')setTool('brush');});sw.appendChild(b);});
+function setName(){cn.innerHTML='Color: <strong>'+cname+'</strong>';}
+setName();
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));stage.style.cursor=(t==='fill'||t==='tip')?'pointer':'crosshair';
+  const hints={brush:'Drag across a nail to paint.',fill:'Tap a nail to fill it in one go.',tip:'Tap a nail to add a tip. Try French White.',erase:'Drag to remove polish.'};hint.textContent=hints[t];}
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{stopDemo();setTool(b.dataset.tool);}));
+document.querySelectorAll('[data-shape]').forEach(b=>b.addEventListener('click',()=>{
+  stopDemo();shape=b.dataset.shape;document.querySelectorAll('[data-shape]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  rebuild();drawBase();
+  // keep only paint that still sits on a nail
+  pctx.save();pctx.globalCompositeOperation='destination-in';const all=new Path2D();NAILS.forEach(n=>all.addPath(n.path));pctx.fillStyle='#000';pctx.fill(all);pctx.restore();
+  drawUI();}));
+document.getElementById('size').addEventListener('input',e=>{size=+e.target.value;});
+document.getElementById('clear').addEventListener('click',()=>{stopDemo();clearPaint();});
+document.getElementById('save').addEventListener('click',()=>{
+  stopDemo();drawUI();
+  const out=document.createElement('canvas');out.width=base.width;out.height=base.height;const o=out.getContext('2d');
+  o.fillStyle='#f8f4ee';o.fillRect(0,0,out.width,out.height);o.drawImage(base,0,0);o.drawImage(paint,0,0);o.drawImage(ui,0,0);
+  o.setTransform(dpr,0,0,dpr,0,0);o.fillStyle='rgba(119,29,81,.85)';o.font='italic 22px Newsreader, Georgia, serif';o.textAlign='right';o.fillText('O.G. Nails by Olga',W-20,H-18);
+  const a=document.createElement('a');a.download='my-og-nails-design.png';a.href=out.toDataURL('image/png');a.click();
+});
+const hint=document.getElementById('hint');
+
+// intro animation: a brush paints the middle nail plum, then adds a French tip
+function runDemo(t){
+  if(!demo)return;
+  if(!demoStart)demoStart=t;
+  const n=NAILS[2],f=n.f,g=nailGeom(f),el=(t-demoStart)/1000;
+  const plum='#771d51';
+  if(el<2.4){
+    const p=el/2.4,rows=9,row=Math.min(rows-1,Math.floor(p*rows)),rp=(p*rows)%1;
+    const y=g.cut-8-(g.cut-g.tipPt-10)*(row/(rows-1));
+    const dir=row%2?-1:1,x=f.cx+dir*(rp-0.5)*g.nw*1.05;
+    const prev=window.__dp||{x,y};
+    if(Math.hypot(prev.x-x,prev.y-y)<40)stroke(prev,{x,y},plum,30,false);
+    window.__dp={x,y};drawUI({x,y,r:11,fill:hexA(plum,.6),brush:true});
+  }else if(el<2.9){fillNail(n,plum);drawUI();}
+  else if(el<4.2){
+    const p=(el-2.9)/1.3,x=f.cx-g.h+p*g.nw,y=f.tip-6;
+    pctx.save();pctx.clip(n.path);pctx.clip(n.tip);pctx.fillStyle='#ffffff';pctx.beginPath();pctx.rect(f.cx-g.h-6,g.tipPt-12,(x-(f.cx-g.h-6)),f.tip+f.w*0.4-g.tipPt);pctx.fill();pctx.restore();
+    drawUI({x,y,r:9,fill:'rgba(255,255,255,.9)',brush:true});
+  }else{tipNail(n,'#ffffff');drawUI();demo=false;hint.textContent=tool==='fill'?'Your turn. Pick a color and tap a nail.':'Your turn. Pick a color and paint with your mouse or finger.';return;}
+  demoRaf=requestAnimationFrame(runDemo);
+}
+function stopDemo(){if(!demo)return;demo=false;cancelAnimationFrame(demoRaf);drawUI();hint.textContent=tool==='fill'?'Your turn. Pick a color and tap a nail.':'Your turn. Pick a color and paint with your mouse or finger.';}
+
+rebuild();sizeCanvases();
+if(window.innerWidth<640){setTool('fill');hint.textContent='Watch, then pick a color and tap a nail to paint it.';}
+new ResizeObserver(()=>sizeCanvases()).observe(stage);
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){demo=false;hint.textContent='Pick a color and paint with your mouse or finger.';}
+else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(()=>{if(demo)demoRaf=requestAnimationFrame(runDemo);},400);}},{threshold:.4});io.observe(stage);}
+
+// tell a parent page our height so an iframe can fit the widget exactly
+function postH(){try{parent.postMessage({ogNailsPaintHeight:Math.ceil(document.getElementById('np').getBoundingClientRect().height)+2},'*');}catch(e){}}
+new ResizeObserver(postH).observe(document.body);postH();
+})();
+</script>
+</body>
+</html>
