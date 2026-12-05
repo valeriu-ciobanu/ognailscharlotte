@@ -265,7 +265,7 @@ document.getElementById('save').addEventListener('click',()=>{
   stopDemo();drawUI();
   const out=document.createElement('canvas');out.width=base.width;out.height=base.height;const o=out.getContext('2d');
   o.fillStyle='#f8f4ee';o.fillRect(0,0,out.width,out.height);o.drawImage(base,0,0);o.drawImage(paint,0,0);o.drawImage(ui,0,0);
-  o.setTransform(dpr,0,0,dpr,0,0);o.fillStyle='rgba(119,29,81,.85)';o.font='italic 22px Newsreader, Georgia, serif';o.textAlign='right';o.fillText('O.G. Nails by Olga',W-20,H-18);
+  o.setTransform(dpr,0,0,dpr,0,0);o.fillStyle='rgba(119,29,81,.85)';o.font='italic 22px Newsreader, Georgia, serif';o.textAlign='right';o.fillText('O.G. Nails',W-20,H-18);
   const a=document.createElement('a');a.download='my-og-nails-design.png';a.href=out.toDataURL('image/png');a.click();
 });
 const hint=document.getElementById('hint');
