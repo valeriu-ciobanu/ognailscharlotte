@@ -1651,3 +1651,20 @@ body{background-color:#f8f4ee;background-image:url("data:image/svg+xml,%3Csvg xm
 .ig-post iframe,.ig-post .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important}
 @media (min-width:1100px){.ig-posts{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}}
 @media (min-width:1700px){.ig-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Titanium wire: intro beside a 2x2 grid of cases */
+@media (min-width:1001px){.wire-intro{grid-row:span 2}}
+
+/* Inline CTA strip */
+.inline-cta-wrap{padding:0 0 72px;background:radial-gradient(80% 60% at 0% 0%,#ffffff 0%,#ffffff00 60%),linear-gradient(170deg,#fffdfa 0%,#fbf8f3 100%)}
+.inline-cta{display:flex;align-items:center;justify-content:space-between;gap:24px 40px;flex-wrap:wrap;background:#fff;border:1px solid #e8decf;border-left:3px solid var(--plum);padding:22px 28px;box-shadow:0 14px 40px #2a0f1f0a}
+.inline-cta p{margin:0;max-width:720px;color:var(--muted);line-height:1.6}
+.inline-cta p strong{color:var(--ink);font-family:var(--serif);font-weight:500;font-size:1.2rem;margin-right:6px}
+.inline-cta-actions{display:flex;align-items:center;gap:20px;flex-shrink:0}
+.inline-cta-actions .text-link{color:var(--plum);font-weight:600;border-bottom:1px solid #771d5159;white-space:nowrap}
+@media (max-width:700px){.inline-cta{padding:20px 18px}.inline-cta-wrap{padding-bottom:56px}}
+.inline-cta-wrap{margin-top:-56px;position:relative;z-index:1;background:none}
+#titanium-wire{padding-bottom:120px}
+@media (max-width:700px){.inline-cta-wrap{margin-top:-40px}.inline-cta p strong{display:block;margin:0 0 4px}.inline-cta-actions{flex-wrap:wrap;gap:12px 20px;width:100%}.inline-cta{min-width:0}}
+@media (min-width:701px){.inline-cta{flex-wrap:nowrap}.inline-cta p{flex:1 1 auto;max-width:none}}
+.inline-cta-wrap+.section{padding-top:48px}
