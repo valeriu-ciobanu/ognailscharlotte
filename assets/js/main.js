@@ -179,61 +179,6 @@
     });
   }
 
-
-  /* Vagaro booking widget: Book Now opens Vagaro's booking popup on the page.
-     The loader is fetched after the page has loaded (or on first click), and any
-     link falls back to the normal Vagaro page if the widget isn't ready. */
-  var VAGARO_SRC = "https://www.vagaro.com//resources/WidgetPopupLoader/OZqqE3SqEJ0cT3qmV35y79oz34mC2PlFK9lRsiWJcyxapkUcvCu7gevEhAJDXwOapcUbfYJExcUc9gRcHYPW?v=MbObgeCbJJQf0hyggz6V16gpwwvGrO3QodWVqN9gzMM0#";
-  var bookLinks = document.querySelectorAll('a[data-book], a[href="https://www.vagaro.com/ognails"], a[href="https://www.vagaro.com/ognails/"]');
-  var vagaroState = 0; /* 0 not loaded, 1 loading, 2 loaded */
-  var vagaroWaiters = [];
-  function vagaroBtn() { return document.querySelector(".vagaro-container a.loader-btn-html, .vagaro-popup-widget > a"); }
-  function loadVagaro() {
-    if (vagaroState) return;
-    vagaroState = 1;
-    var firstViewport = document.querySelector('meta[name="viewport"]');
-    var holder = document.createElement("div");
-    holder.className = "vagaro";
-    holder.setAttribute("aria-hidden", "true");
-    holder.style.cssText = "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);left:-9999px;top:0";
-    var s = document.createElement("script");
-    s.src = VAGARO_SRC;
-    s.async = true;
-    s.onload = function () {
-      var tries = 0;
-      (function wait() {
-        if (vagaroBtn() || tries++ > 60) {
-          vagaroState = 2;
-          /* the loader adds its own viewport tag; keep the site's */
-          document.querySelectorAll('meta[name="viewport"]').forEach(function (m) { if (firstViewport && m !== firstViewport) m.remove(); });
-          vagaroWaiters.splice(0).forEach(function (fn) { fn(); });
-        } else setTimeout(wait, 50);
-      })();
-    };
-    s.onerror = function () { vagaroState = 2; vagaroWaiters.splice(0).forEach(function (fn) { fn(); }); };
-    holder.appendChild(s);
-    document.body.appendChild(holder);
-  }
-  if (bookLinks.length) {
-    var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 1500); };
-    if (document.readyState === "complete") idle(loadVagaro);
-    else window.addEventListener("load", function () { idle(loadVagaro); });
-    bookLinks.forEach(function (a) {
-      if (a.hasAttribute("data-gift")) return;
-      a.addEventListener("click", function (e) {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; /* let new-tab clicks through */
-        e.preventDefault();
-        var href = a.href;
-        var open = function () {
-          var b = vagaroBtn();
-          if (b) b.click(); else window.location.href = href;
-        };
-        if (vagaroState === 2) open();
-        else { vagaroWaiters.push(open); loadVagaro(); }
-      });
-    });
-  }
-
   /* Footer year */
   var y = document.querySelector("[data-year]");
   if (y) y.textContent = new Date().getFullYear();
