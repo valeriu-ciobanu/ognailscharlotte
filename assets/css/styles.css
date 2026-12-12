@@ -1792,3 +1792,28 @@ a:hover>.ext-arrow,a:focus-visible>.ext-arrow{transform:translate(1px,-1px)}
   .sec-cta{display:flex;justify-content:center;margin:24px 0 8px}
   .sec-cta .button{width:100%;max-width:420px}
 }
+/* Mobile: no Book button in the header (the bottom bar has one) */
+@media (max-width:900px){.site-header .header-book{display:none!important}.site-header .nav-toggle{margin-left:auto}}
+/* Buttons: flat, softly squared (primary solid plum, secondary white outline) */
+html body .button.button.button.button{border-radius:6px!important;text-transform:none!important;letter-spacing:-.005em!important;font-size:1.0625rem!important;font-weight:600!important;line-height:1.25!important;padding:12px 22px!important;min-height:48px!important;box-shadow:none!important;border:1px solid var(--plum)!important;background:var(--plum)!important;color:#fff!important;gap:0!important;transform:none!important}
+.button::before,.button::after{display:none!important;content:none!important}
+html body .button.button.button.button:hover,html body .button.button.button.button:focus-visible{background:#5f1641!important;border-color:#5f1641!important;color:#fff!important}
+html body .button.button.button.button.button-secondary,html body .button.button.button.button.button-ghost{background:#fff!important;color:var(--plum)!important;border:1px solid #e6d9e1!important}
+html body .button.button.button.button.button-secondary:hover,html body .button.button.button.button.button-ghost:hover,html body .button.button.button.button.button-secondary:focus-visible,html body .button.button.button.button.button-ghost:focus-visible{background:#fbf6f9!important;border-color:#cdb3c3!important;color:var(--plum)!important}
+html body .button.button.button.button.button-small{min-height:42px!important;padding:9px 16px!important;font-size:.95rem!important}
+.button .ext-arrow{margin-left:.5em}
+@media (max-width:480px){
+  html body .button.button.button.button{font-size:15px!important;padding:12px 14px!important}
+}
+/* Mobile: tinted menu toggle in site colours; 150px logo */
+@media (max-width:900px){
+  html body .site-header .nav-toggle{width:48px!important;height:48px!important;border:0!important;border-radius:8px!important;background:#f3e6ee!important;display:inline-flex;align-items:center;justify-content:center;transition:background .2s}
+  html body .site-header .nav-toggle:hover{background:#ead6e2!important}
+  html body .site-header .nav-toggle .bar,html body .site-header .nav-toggle .bar::before,html body .site-header .nav-toggle .bar::after{width:20px!important;height:3px!important;border-radius:2px;background:var(--plum)!important}
+  html body .site-header .nav-toggle .bar::before{top:-6px!important}
+  html body .site-header .nav-toggle .bar::after{top:6px!important}
+  html.nav-open body .site-header .nav-toggle .bar{background:transparent!important}
+  html.nav-open body .site-header .nav-toggle .bar::before{transform:translateY(6px) rotate(45deg)!important}
+  html.nav-open body .site-header .nav-toggle .bar::after{transform:translateY(-6px) rotate(-45deg)!important}
+  html body .site-header .logo{width:150px!important;max-width:150px!important;height:auto!important}
+}
